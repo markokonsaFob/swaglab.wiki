@@ -14,11 +14,11 @@ We will start implementing from Cucumber, <a href="#full-cucumber">implement ful
 3. <a href="#products-actions-implementation">Products Actions Implementation</a>
 4. <a href="#products-step-definitions-implementation">Products Step Definition implementation</a>
 5. <a href="#cart-empty-step-definitions">Cart Step Definitions</a>
-6. <a href="#cart-page-object">Cart Page Object</a>
+6. <a href="#cart-page-object-implementation">Cart Page Object</a>
 7. <a href="#cart-actions-implementation">Cart Actions Implementation</a>
 8. <a href="#cart-actionsimpl">Adding to ActionsImpl class</a>
 9. <a href="#checkout-empty-step-definitions">Checkout Step Definitions</a>
-10. <a href="#checkout-page-object">Checkout Page Objects</a>
+10. <a href="#checkout-page-object-implementation">Checkout Page Objects</a>
 11. <a href="#checkout-actions-implementation">Checkout Actions</a>
 12. <a href="#checkout-actionsimpl">ActionImpl implementation for Checkout</a>
 
@@ -148,7 +148,7 @@ Add following methods to Actions class, don't just copy paste them, try to under
 
 <a name="#products-step-definitions-implementation"/>
 
-#### Implement generated Step definitions for Products
+#### Products Step Definitions Implementation
 
 ```
 When(~/^user adds first element to cart$/) { ->
@@ -173,7 +173,7 @@ Let's move on with Cart view implementation. This is completely new so we need t
 
 <a name="#cart-empty-step-definitions"/>
 
-#### Cart View Step Definitions
+#### Cart empty step definitions
 Let's create **CartSteps.groovy** class to **src/test/groovy/steps** folder.
 ```
  Then cart view should be visible
@@ -183,9 +183,9 @@ Let's create **CartSteps.groovy** class to **src/test/groovy/steps** folder.
 
 Those steps needs to be generated into the newly created groovy class. PS! Just duplicate one of Steps classes and remove methods - easiest way.
 
-<a name="#cart-page-object"/>
+<a name="#cart-page-object-implementation"/>
 
-#### Cart View Page Object
+#### Cart Page Object Implementation
 
 Full cart page object will look like this. There are two methods getCartItemTitleElement and getCartItemPriceElement which are little bit different from the previous page object. Those are needed cause the application don't have good options to get Title and Price elements. This way we can still have a cross-platform implementation and any difference is on the Page Object side - good in a structure.
 
@@ -260,7 +260,7 @@ class CartPage extends PageObjects {
 
 <a name="#cart-actions-implementation"/>
 
-#### Cart View Actions
+#### Cart Actions Implementation
 
 Full Implementation of the Cart actions class. Try to understand whats  happening here. Two things to focus. TestDataManager and how to use it and waitforcondition method, which is really useful on the automation on mobiles.
 
@@ -324,7 +324,7 @@ class CartActions implements ActionsDesktopWeb, ActionsMobileIOSApp, ActionsMobi
 
 <a name="#cart-actionsimpl"/>
 
-#### Update ActionsImpl class
+#### Cart ActionsImpl
 
 Add one method to ActionsImpl class, so it would be easier to get those actions from step definitions.
 
@@ -367,7 +367,7 @@ git checkout cart
 
 <a name="#checkout-empty-step-definitions"/>
 
-### Checkout step definitions
+### Checkout empty step definitions
 Repeat the creation of the step definitions for Cart and add following empty implementations to the file:
 ```
    Then checkout information page should be visible
@@ -380,8 +380,9 @@ Repeat the creation of the step definitions for Cart and add following empty imp
    Then checkout complete page should be visible
 ```
 
-<a name="#checkout-page-object"/>
-#### Checkout Page Object
+<a name="#checkout-page-object-implementation"/>
+
+#### Checkout Page Object Implementation
 
 ```
 class CheckoutPage extends PageObjects {
@@ -522,7 +523,7 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
 
 <a name="#checkout-actionsimpl"/>
 
-#### Checkout to ActionsImpl
+#### Checkout ActionsImpl
 ```
  /**
      * Gets Checkout actions for active device
