@@ -17,10 +17,13 @@ We will start implementing from Cucumber, <a href="#full-cucumber">implement ful
 6. <a href="#cart-page-object-implementation">Cart Page Object</a>
 7. <a href="#cart-actions-implementation">Cart Actions Implementation</a>
 8. <a href="#cart-actionsimpl">Adding to ActionsImpl class</a>
+4. <a href="#cart-step-definitions-implementation">Cart Step Definition implementation</a>
 9. <a href="#checkout-empty-step-definitions">Checkout Step Definitions</a>
 10. <a href="#checkout-page-object-implementation">Checkout Page Objects</a>
 11. <a href="#checkout-actions-implementation">Checkout Actions</a>
 12. <a href="#checkout-actionsimpl">ActionImpl implementation for Checkout</a>
+4. <a href="#checkout-step-definitions-implementation">Checkout Step Definition implementation</a>
+
 
 Let's get started!
 
@@ -339,7 +342,9 @@ Add one method to ActionsImpl class, so it would be easier to get those actions 
     }
 ```
 
-#### Implement steps in Steps definition
+<a name="#cart-step-definitions-implementation"/>
+
+#### Cart Step Definitions Implementation
 
 ```
 Then(~/^cart view should be visible$/) { ->
@@ -535,7 +540,9 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
     }
 ```
 
-#### Checkout steps definitions implementation
+<a name="#checkout-step-definitions-implementation"/>
+
+#### Checkout Step Definitions Implementation
 ```
 Then(~/^checkout information page should be visible$/) { ->
    if (!ActionsImpl.getCheckoutActions().isCheckoutInfoPageVisible()) {
