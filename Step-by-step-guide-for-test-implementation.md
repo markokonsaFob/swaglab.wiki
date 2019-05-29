@@ -9,21 +9,22 @@ For participating in the session please clone the repository and let's start wor
 If for some reason we did not made it to the end feel free to checkout **nordic-final** branch where you can see everything implemented and from this page you can see step by step how we managed to do that.
 
 We will start implementing from Cucumber, <a href="#full-cucumber">implement full Cucumber feature</a> file and then will move on with topics in that order:
-1. <a href="#what">Products Step Definitions</a>
-2. <a href="#what">Products Page Object</a>
-3. <a href="#what">Products Actions Implementation</a>
-4. <a href="#what">Cart Step Definitions</a>
-5. <a href="#what">Cart Page Object</a>
-6. <a href="#what">Cart Actions Implementation</a>
-7. <a href="#what">Adding to ActionsImpl class</a>
-8. <a href="#what">Checkout Step Definitions</a>
-9. <a href="#what">Checkout Page Objects</a>
-10. <a href="#what">Checkout Actions</a>
-11. <a href="#what">ActionImpl implementation for Checkout</a>
+1. <a href="#products-empty-step-definitions">Products Empty Step Definitions</a>
+2. <a href="#products-page-object">Products Page Object</a>
+3. <a href="#products-actions-implementation">Products Actions Implementation</a>
+4. <a href="#products-step-definitions-implementation">Products Step Definition implementation</a>
+5. <a href="#cart-empty-step-definitions">Cart Step Definitions</a>
+6. <a href="#cart-page-object">Cart Page Object</a>
+7. <a href="#cart-actions-implementation">Cart Actions Implementation</a>
+8. <a href="#cart-actionsimpl">Adding to ActionsImpl class</a>
+9. <a href="#checkout-empty-step-definitions">Checkout Step Definitions</a>
+10. <a href="#checkout-page-object">Checkout Page Objects</a>
+11. <a href="#checkout-actions-implementation">Checkout Actions</a>
+12. <a href="#checkout-actionsimpl">ActionImpl implementation for Checkout</a>
 
 Let's get started!
 
-
+<a name="full-cucumber" />
 ### Cucumber Feature implementation
 
 1. Create file named **order.feature** into the src/test/resources/features folder
@@ -54,13 +55,14 @@ Feature: Ordering item from SwagLabs shop
 
 This is our test case. Some of those steps are already implemented, some we need to implement ourselves. Don't worry about that, we will get there.
 
-### Cucumber Steps Definitions
+### Products View Implementation
+
+<a name="#products-empty-step-definitions"/>
+#### Products Empty Step Definitions
 
 Now lets move on to the steps implementation. At the moment we have **LoginSteps.groovy** and **ProductSteps.groovy** and **CoreSteps.groovy** implemented.
 
 Lets start with easiest ones.
-
-### Products View Implementation
 
 We have 2 steps from feature file which needs to be implemented in ProductsSteps.groovy file.
 ```
@@ -72,6 +74,7 @@ If you click alt + Enter on that step it should give you a possibility to genera
 
 Let's leave them as they are at the moment and get back to them in a while.
  
+<a name="#products-page-object"/>
 #### Products Page Object Implementation
 
 In products page we need to add following elements to PageObject
@@ -89,6 +92,7 @@ In products page we need to add following elements to PageObject
 
 The reason why some of them are "By" locators is that we need to find inner elements from inventoryItem element. / Add to Cart etc...
 
+<a name="#products-actions-implementation"/>
 #### Products Actions implementation
 
 Add following methods to Actions class, don't just copy paste them, try to understand why something is done like that.
@@ -138,6 +142,7 @@ Add following methods to Actions class, don't just copy paste them, try to under
     }
 ```
 
+<a name="#products-step-definitions-implementation"/>
 #### Implement generated Step definitions for Products
 
 ```
@@ -152,7 +157,7 @@ And(~/^user navigates to cart view$/) { ->
 ```
 
 
-**RIGHT NOW WE ARE ON TAG **products****
+**RIGHT NOW WE ARE ON TAG products**
 Jump right in with command:
 ```
 git checkout products
@@ -161,6 +166,7 @@ git checkout products
 ### Cart View Implementation
 Let's move on with Cart view implementation. This is completely new so we need to create all the files.
 
+<a name="#cart-empty-step-definitions"/>
 #### Cart View Step Definitions
 Let's create **CartSteps.groovy** class to **src/test/groovy/steps** folder.
 ```
@@ -171,6 +177,7 @@ Let's create **CartSteps.groovy** class to **src/test/groovy/steps** folder.
 
 Those steps needs to be generated into the newly created groovy class. PS! Just duplicate one of Steps classes and remove methods - easiest way.
 
+<a name="#cart-page-object"/>
 #### Cart View Page Object
 
 Full cart page object will look like this. There are two methods getCartItemTitleElement and getCartItemPriceElement which are little bit different from the previous page object. Those are needed cause the application don't have good options to get Title and Price elements. This way we can still have a cross-platform implementation and any difference is on the Page Object side - good in a structure.
@@ -244,6 +251,7 @@ class CartPage extends PageObjects {
 
 ```
 
+<a name="#cart-actions-implementation"/>
 #### Cart View Actions
 
 Full Implementation of the Cart actions class. Try to understand whats  happening here. Two things to focus. TestDataManager and how to use it and waitforcondition method, which is really useful on the automation on mobiles.
@@ -306,6 +314,7 @@ class CartActions implements ActionsDesktopWeb, ActionsMobileIOSApp, ActionsMobi
 }
 ```
 
+<a name="#cart-actionsimpl"/>
 #### Update ActionsImpl class
 
 Add one method to ActionsImpl class, so it would be easier to get those actions from step definitions.
@@ -347,7 +356,8 @@ git checkout cart
 
 ### Checkout View Implementation
 
-#### Checkout step definitions
+<a name="#checkout-empty-step-definitions"/>
+### Checkout step definitions
 Repeat the creation of the step definitions for Cart and add following empty implementations to the file:
 ```
    Then checkout information page should be visible
@@ -360,6 +370,7 @@ Repeat the creation of the step definitions for Cart and add following empty imp
    Then checkout complete page should be visible
 ```
 
+<a name="#checkout-page-object"/>
 #### Checkout Page Object
 
 ```
@@ -398,6 +409,7 @@ class CheckoutPage extends PageObjects {
 }
 ```
 
+<a name="#checkout-actions-implementation"/>
 #### Checkout Actions Implementation
 ```
 class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, ActionsMobileAndroidApp {
@@ -497,6 +509,7 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
 
 ```
 
+<a name="#checkout-actionsimpl"/>
 #### Checkout to ActionsImpl
 ```
  /**
@@ -555,4 +568,6 @@ Jump right in with command:
 ```
 git checkout checkout
 ```
+
+# Everything should be ready now! :)
 
