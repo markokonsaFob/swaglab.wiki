@@ -414,7 +414,7 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
      */
     boolean isCheckoutOverViewPageVisible() {
         try {
-            waitForCondition(device, {
+            ActionsWrapper.waitForCondition(device, {
                 if (!isDisplayed(checkoutPage.getFinishButton())) {
                     slowScrollDown(device)
                     return false
@@ -458,7 +458,7 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
      */
     void clickContinue() {
         if (!isDisplayed(checkoutPage.getContinueButton())) {
-            hideKeyboard(device)
+            ActionsWrapper.hideKeyboard(device)
         }
         click(checkoutPage.getContinueButton())
     }
