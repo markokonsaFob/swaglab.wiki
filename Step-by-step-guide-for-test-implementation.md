@@ -416,7 +416,7 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
         try {
             ActionsWrapper.waitForCondition(device, {
                 if (!isDisplayed(checkoutPage.getFinishButton())) {
-                    slowScrollDown(device)
+                    ActionsWrapper.slowScrollDown(device)
                     return false
                 }
                 return true
@@ -463,10 +463,13 @@ class CheckoutActions implements ActionsDesktopWeb, ActionsMobileIOSApp, Actions
         click(checkoutPage.getContinueButton())
     }
 
-    /**
+     /**
      * Clicks finish button
      */
     void clickFinish() {
+        if (!isDisplayed(checkoutPage.getFinishButton())) {
+            ActionsWrapper.slowScrollDown(device)
+        }
         click(checkoutPage.getFinishButton())
     }
 
