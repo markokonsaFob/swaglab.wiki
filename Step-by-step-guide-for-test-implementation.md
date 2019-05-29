@@ -3,10 +3,10 @@ Mobile Automation with Cify Open Source platform
 
 ## SwagLabs Test Automation Project
 
-### Forking the repository
-For participating in the session please fork the repository and let's start working with the master branch.
+### Cloning the repository
+For participating in the session please clone the repository and let's start working with the master branch.
 
-If for some reason we did not made it to the end feel free to checkout final branch where you can see everything implemented and from this page you can see step by step how we managed to do that.
+If for some reason we did not made it to the end feel free to checkout **nordic-final** branch where you can see everything implemented and from this page you can see step by step how we managed to do that.
 
 We will start implementing from Cucumber, implement full Cucumber feature file and then will move on with topics in that order:
 1. Products Step Definitions
@@ -150,6 +150,13 @@ When(~/^user adds first element to cart$/) { ->
 And(~/^user navigates to cart view$/) { ->
     ActionsImpl.getProductActions().clickOnCartIcon()
 }
+```
+
+
+**RIGHT NOW WE ARE ON TAG **products****
+Jump right in with command:
+```
+git checkout products
 ```
 
 ### Cart View Implementation
@@ -331,6 +338,12 @@ And(~/^cart should be filled with entered data$/) { ->
 When(~/^user clicks on checkout button on cart view$/) { ->
     ActionsImpl.getCartActions().clickCheckout()
 }
+```
+
+**RIGHT NOW WE ARE ON TAG **cart****
+Jump right in with command:
+```
+git checkout cart
 ```
 
 ### Checkout View Implementation
@@ -536,5 +549,11 @@ Then(~/^checkout complete page should be visible$/) { ->
         throw new CifyTestException("Checkout Complete page should be visible!")
     }
 }
+```
+
+**RIGHT NOW WE ARE ON TAG **checkout****
+Jump right in with command:
+```
+git checkout checkout
 ```
 
