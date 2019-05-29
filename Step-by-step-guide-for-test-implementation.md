@@ -1,9 +1,6 @@
 # Nordic Testing Days 2019
 Mobile Automation with Cify Open Source platform
 
-Marko Konsa / Marko Tummi from FOB Solutions
-marko.konsa@fob-solutions.com
-
 ## SwagLabs Test Automation Project
 
 ### Forking the repository
