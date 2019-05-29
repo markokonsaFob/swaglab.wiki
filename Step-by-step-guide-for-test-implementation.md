@@ -10,7 +10,7 @@ If for some reason we did not made it to the end feel free to checkout **nordic-
 
 We will start implementing from Cucumber, <a href="#full-cucumber">implement full Cucumber feature</a> file and then will move on with topics in that order:
 1. <a href="#products-empty-step-definitions">Products Empty Step Definitions</a>
-2. <a href="#products-page-object">Products Page Object</a>
+2. <a href="#products-page-object-implementation">Products Page Object</a>
 3. <a href="#products-actions-implementation">Products Actions Implementation</a>
 4. <a href="#products-step-definitions-implementation">Products Step Definition implementation</a>
 5. <a href="#cart-empty-step-definitions">Cart Step Definitions</a>
@@ -76,7 +76,7 @@ If you click alt + Enter on that step it should give you a possibility to genera
 
 Let's leave them as they are at the moment and get back to them in a while.
  
-<a name="#products-page-object"/>
+<a name="#products-page-object-implementation"/>
 
 #### Products Page Object Implementation
 
