@@ -8,19 +8,18 @@ For participating in the session please clone the repository and let's start wor
 
 If for some reason we did not made it to the end feel free to checkout **nordic-final** branch where you can see everything implemented and from this page you can see step by step how we managed to do that.
 
-We will start implementing from Cucumber, implement full Cucumber feature file and then will move on with topics in that order:
-1. Products Step Definitions
-2. Products Page Object
-3. Products Actions Implementation
-4. Cart Step Definitions
-5. Cart Page Object
-6. Cart Actions Implementation
-7. Adding to ActionsImpl class
-8. Checkout Step Definitions
-9. Checkout Page Objects
-10. Checkout Actions
-11. ActionImpl implementation for Checkout
-12. Reports
+We will start implementing from Cucumber, <a href="#full-cucumber">implement full Cucumber feature</a> file and then will move on with topics in that order:
+1. <a href="#what">Products Step Definitions</a>
+2. <a href="#what">Products Page Object</a>
+3. <a href="#what">Products Actions Implementation</a>
+4. <a href="#what">Cart Step Definitions</a>
+5. <a href="#what">Cart Page Object</a>
+6. <a href="#what">Cart Actions Implementation</a>
+7. <a href="#what">Adding to ActionsImpl class</a>
+8. <a href="#what">Checkout Step Definitions</a>
+9. <a href="#what">Checkout Page Objects</a>
+10. <a href="#what">Checkout Actions</a>
+11. <a href="#what">ActionImpl implementation for Checkout</a>
 
 Let's get started!
 
